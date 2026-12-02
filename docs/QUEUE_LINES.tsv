@@ -1,0 +1,346 @@
+asrun_line	priority	name	gpu_mib	command	note
+32	1	motivnm	34000	bash setup/motiv_nometa.sh {G}	
+33	1	motivnm24	34000	bash setup/motiv_nometa.sh {G} s2024	
+37	2	mfields42	34000	bash setup/motiv_fields.sh {G} s42	
+38	3	mfields1337	34000	bash setup/motiv_fields.sh {G} s1337	
+39	3	mfields2024	34000	bash setup/motiv_fields.sh {G} s2024	
+40	3	sp14	34000	bash setup/sp_job.sh sp14 $SURB_ROOT/mm_uncbirads/checkpoints/backbones/ZJU-AI4H__Hulu-Med-14B {G} 2	
+47	2	mcond42	34000	bash setup/motiv_cond.sh {G} s42 "meas ownsize"	
+48	3	mcond1337	34000	bash setup/motiv_cond.sh {G} s1337 "meas ownsize"	
+49	3	mcond2024	34000	bash setup/motiv_cond.sh {G} s2024 "meas ownsize"	
+59	3	xf38_42	34000	bash setup/xf2_job.sh xf38 s42 {G}	
+65	3	xf38b_42	34000	bash setup/xf2_job.sh xf38 s42 {G}	
+66	2	rmask42	34000	bash setup/rmask_job.sh {G} s42	
+67	3	rmask1337	34000	bash setup/rmask_job.sh {G} s1337	
+68	3	rmask2024	34000	bash setup/rmask_job.sh {G} s2024	
+69	1	rmask2_42	34000	bash setup/rmask_job.sh {G} s42	
+70	2	rmask2_1337	34000	bash setup/rmask_job.sh {G} s1337	
+71	2	rmask2_2024	34000	bash setup/rmask_job.sh {G} s2024	
+75	1	rmask3_42	34000	bash setup/rmask_job.sh {G} s42	
+76	2	rmask3_1337	34000	bash setup/rmask_job.sh {G} s1337	
+77	2	rmask3_2024	34000	bash setup/rmask_job.sh {G} s2024	
+81	2	rmask4_1337	34000	bash setup/rmask_job.sh {G} s1337	
+89	2	mimg_42	60000	bash setup/motiv_cond.sh {G} s42 "imgswap metaonly blanknometa"	
+90	2	mimg_1337	34000	bash setup/motiv_cond.sh {G} s1337 "imgswap metaonly blanknometa"	
+91	2	mimg_2024	34000	bash setup/motiv_cond.sh {G} s2024 "imgswap metaonly blanknometa"	
+94	2	mscale_42	40000	bash setup/motiv_cond.sh {G} s42 "sc025 sc050 sc080 sc125 sc200 sc400"	
+95	2	mscale_1337	60000	bash setup/motiv_cond.sh {G} s1337 "sc025 sc050 sc080 sc125 sc200 sc400"	
+96	2	mscale_2024	40000	bash setup/motiv_cond.sh {G} s2024 "sc025 sc050 sc080 sc125 sc200 sc400"	
+100	2	zs_hulu	34000	bash setup/ctx_zs_job.sh hulu {G}	
+101	3	zs_q38	30000	bash setup/ctx_zs_job.sh qwen38 {G}	
+102	2	mimg2_2024	60000	bash setup/motiv_cond.sh {G} s2024 "imgswap metaonly blanknometa"	
+117	2	xf38b_1337	34000	bash setup/xf2_job.sh xf38 s1337 {G}	
+118	2	xf38b_2024	34000	bash setup/xf2_job.sh xf38 s2024 {G}	
+119	0	eyes_probe	12000	bash setup/eyes_probe_job.sh {G}	
+127	3	xf38c_1337	34000	bash setup/xf2_job.sh xf38 s1337 {G}	
+128	3	xf38c_2024	34000	bash setup/xf2_job.sh xf38 s2024 {G}	
+129	0	eyes_d256cf_42	26000	bash setup/eyes_job.sh d256cf s42 {G}	
+131	0	eyes_d256_42	26000	bash setup/eyes_job.sh d256 s42 {G}	
+185	0	glasses_gbb_42	34000	bash setup/beam_job.sh gbb {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --busbra 1 --busi 1	
+187	0	glasses_gbb_1337	34000	bash setup/beam_job.sh gbb_s1337 {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --busbra 1 --busi 1 --seed 1337	
+189	0	glasses_gbb_2024	34000	bash setup/beam_job.sh gbb_s2024 {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --busbra 1 --busi 1 --seed 2024	
+193	0	glasses_g_cfb0_1019	34000	bash setup/eyes_glasses_job.sh g_cfb0 {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --fold 0 --nfold 5 --busbra 1 --busi 1	
+194	0	glasses_g_cfb1_1019	34000	bash setup/eyes_glasses_job.sh g_cfb1 {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --fold 1 --nfold 5 --busbra 1 --busi 1	
+195	0	glasses_g_cfb2_1019	34000	bash setup/eyes_glasses_job.sh g_cfb2 {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --fold 2 --nfold 5 --busbra 1 --busi 1	
+196	0	glasses_g_cfb3_1019	34000	bash setup/eyes_glasses_job.sh g_cfb3 {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --fold 3 --nfold 5 --busbra 1 --busi 1	
+197	0	glasses_g_cfb4_1019	34000	bash setup/eyes_glasses_job.sh g_cfb4 {G} --views frame,fovea,acoustic --rel 1 --lex 1 --la 1 --fold 4 --nfold 5 --busbra 1 --busi 1	
+203	0	eyes_d256evcf3_42_1019	26000	bash setup/eyes_job.sh d256evcf3 s42 {G}	
+204	0	eyes_d256evcf3_1337_1019	26000	bash setup/eyes_job.sh d256evcf3 s1337 {G}	
+205	0	eyes_d256evcf3_2024_1019	26000	bash setup/eyes_job.sh d256evcf3 s2024 {G}	
+206	2	eyes_d256ev3_42_1019	26000	bash setup/eyes_job.sh d256ev3 s42 {G}	
+207	0	eyes_d256ev3_1337_1020	26000	bash setup/eyes_job.sh d256ev3 s1337 {G}	
+208	0	eyes_d256ev3_2024_1020	26000	bash setup/eyes_job.sh d256ev3 s2024 {G}	
+209	1	eyes_d256evcf3r_42_1020	26000	bash setup/eyes_job.sh d256evcf3r s42 {G}	
+210	1	eyes_d256evcf3r_1337_1020	26000	bash setup/eyes_job.sh d256evcf3r s1337 {G}	
+211	1	eyes_d256evcf3r_2024_1020	26000	bash setup/eyes_job.sh d256evcf3r s2024 {G}	
+212	2	eyes_d256_1337_1021	26000	bash setup/eyes_job.sh d256 s1337 {G}	
+213	2	eyes_d256_2024_1021	26000	bash setup/eyes_job.sh d256 s2024 {G}	
+214	2	eyes_d256cf_1337_1021	26000	bash setup/eyes_job.sh d256cf s1337 {G}	
+215	2	eyes_d256cf_2024_1021	26000	bash setup/eyes_job.sh d256cf s2024 {G}	
+216	1	eyes_d256evcf3nb_42_1021	26000	bash setup/eyes_job.sh d256evcf3nb s42 {G}	
+217	1	eyes_d256evcf3nb_1337_1021	26000	bash setup/eyes_job.sh d256evcf3nb s1337 {G}	
+218	1	eyes_d256evcf3nb_2024_1021	26000	bash setup/eyes_job.sh d256evcf3nb s2024 {G}	
+219	3	eyes_d256evcf3w2_42_1021	26000	bash setup/eyes_job.sh d256evcf3w2 s42 {G}	
+220	3	eyes_d256evcf3m2_42_1021	26000	bash setup/eyes_job.sh d256evcf3m2 s42 {G}	
+221	3	eyes_d256evcf3w05_42_1021	26000	bash setup/eyes_job.sh d256evcf3w05 s42 {G}	
+222	3	eyes_d256evcf3m005_42_1021	26000	bash setup/eyes_job.sh d256evcf3m005 s42 {G}	
+223	3	eyes_cond_d256evcf3_42_1021	26000	EYES_CONDS="f_size sc050 sc080 sc125 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3 s42 {G}	
+224	3	eyes_cond_d256evcf3_1337_1021	26000	EYES_CONDS="f_size sc050 sc080 sc125 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3 s1337 {G}	
+225	3	eyes_cond_d256evcf3_2024_1021	26000	EYES_CONDS="f_size sc050 sc080 sc125 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3 s2024 {G}	
+226	0	lce_42_1021	30000	bash setup/lce_job.sh lce s42 {G}	
+227	1	lce_1337_1021	30000	bash setup/lce_job.sh lce s1337 {G}	
+228	1	lce_2024_1021	30000	bash setup/lce_job.sh lce s2024 {G}	
+232	3	eyes_d256evcf3m005_1337_1022	26000	bash setup/eyes_job.sh d256evcf3m005 s1337 {G}	
+233	3	eyes_d256evcf3m2_1337_1022	26000	bash setup/eyes_job.sh d256evcf3m2 s1337 {G}	
+234	3	eyes_d256evcf3w05_1337_1022	26000	bash setup/eyes_job.sh d256evcf3w05 s1337 {G}	
+235	3	eyes_d256evcf3w2_1337_1022	26000	bash setup/eyes_job.sh d256evcf3w2 s1337 {G}	
+236	3	eyes_d256evcf3m005_1337_1022b	26000	bash setup/eyes_job.sh d256evcf3m005 s1337 {G}	
+237	3	eyes_d256evcf3m005_2024_1022	26000	bash setup/eyes_job.sh d256evcf3m005 s2024 {G}	
+238	3	eyes_d256evcf3m2_2024_1022	26000	bash setup/eyes_job.sh d256evcf3m2 s2024 {G}	
+239	3	eyes_d256evcf3w05_2024_1022	26000	bash setup/eyes_job.sh d256evcf3w05 s2024 {G}	
+240	3	eyes_d256evcf3w2_2024_1022	26000	bash setup/eyes_job.sh d256evcf3w2 s2024 {G}	
+241	4	eyes_d256ev3sa_42_1023	26000	bash setup/eyes_job.sh d256ev3sa s42 {G}	
+242	4	eyes_d256ev3sa_1337_1023	26000	bash setup/eyes_job.sh d256ev3sa s1337 {G}	
+243	4	eyes_d256ev3sa_2024_1023	26000	bash setup/eyes_job.sh d256ev3sa s2024 {G}	
+244	5	eyes_d256sa_42_1023	26000	bash setup/eyes_job.sh d256sa s42 {G}	
+245	5	eyes_d256sa_1337_1023	26000	bash setup/eyes_job.sh d256sa s1337 {G}	
+246	5	eyes_d256sa_2024_1023	26000	bash setup/eyes_job.sh d256sa s2024 {G}	
+247	1	eyes_cond_d256ev3sa_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256ev3sa s42 {G}	
+248	1	eyes_cond_d256ev3sa_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256ev3sa s1337 {G}	
+249	1	eyes_cond_d256ev3sa_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256ev3sa s2024 {G}	
+250	1	eyes_cond_d256sa_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256sa s42 {G}	
+251	1	eyes_cond_d256sa_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256sa s1337 {G}	
+252	1	eyes_cond_d256sa_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256sa s2024 {G}	
+253	2	eyes_cond_d256ev3_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256ev3 s42 {G}	
+254	2	eyes_cond_d256ev3_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256ev3 s1337 {G}	
+255	2	eyes_cond_d256ev3_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256ev3 s2024 {G}	
+256	2	eyes_cond_d256evcf3r_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3r s42 {G}	
+257	2	eyes_cond_d256evcf3r_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3r s1337 {G}	
+258	2	eyes_cond_d256evcf3r_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3r s2024 {G}	
+259	3	eyes_cond_d256_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256 s42 {G}	
+260	3	eyes_cond_d256_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256 s1337 {G}	
+261	3	eyes_cond_d256_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256 s2024 {G}	
+262	6	eyes_cond_d256cf_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256cf s42 {G}	
+263	3	eyes_cond_d256cf_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256cf s1337 {G}	
+264	3	eyes_cond_d256cf_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256cf s2024 {G}	
+265	6	eyes_cond_d256evcf3nb_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3nb s42 {G}	
+266	6	eyes_cond_d256evcf3nb_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3nb s1337 {G}	
+267	6	eyes_cond_d256evcf3nb_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3nb s2024 {G}	
+268	6	eyes_cond_d256evcf3m005_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3m005 s42 {G}	
+269	6	eyes_cond_d256evcf3m005_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3m005 s1337 {G}	
+270	6	eyes_cond_d256evcf3m005_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3m005 s2024 {G}	
+271	6	eyes_cond_d256evcf3m2_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3m2 s42 {G}	
+272	6	eyes_cond_d256evcf3m2_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3m2 s1337 {G}	
+273	6	eyes_cond_d256evcf3m2_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3m2 s2024 {G}	
+274	6	eyes_cond_d256evcf3w05_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3w05 s42 {G}	
+275	6	eyes_cond_d256evcf3w05_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3w05 s1337 {G}	
+276	6	eyes_cond_d256evcf3w05_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3w05 s2024 {G}	
+277	6	eyes_cond_d256evcf3w2_42_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3w2 s42 {G}	
+278	6	eyes_cond_d256evcf3w2_1337_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3w2 s1337 {G}	
+279	6	eyes_cond_d256evcf3w2_2024_1024	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3w2 s2024 {G}	
+280	0	ho_00_glasses_1024	20000	bash reveal_esd/heldout/ho_glasses.sh {G}	
+281	0	ho_0_dep_s42_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s42 "none nometa swap" test	
+282	0	ho_0_dep_s1337_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s1337 "none nometa swap" test	
+283	0	ho_0_dep_s2024_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s2024 "none nometa swap" test	
+284	2	eyes_cond_d256evcf3r_1337_1024b	26000	EYES_CONDS="f_size sc050 sc200 agep20 agem20" EYES_TAG=_cond bash setup/eyes_job.sh d256evcf3r s1337 {G}	
+285	1	ho_4_img_dep_s42_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s42 "metaonly imgswap" test	
+286	1	ho_4_img_dep_s1337_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s1337 "metaonly imgswap" test	
+287	1	ho_4_img_dep_s2024_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s2024 "metaonly imgswap" test	
+288	1	ho_5_sf_dep_s42_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s42 "f_size sc050 sc200 agep20 agem20" test	
+289	1	ho_5_sf_dep_s1337_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s1337 "f_size sc050 sc200 agep20 agem20" test	
+290	1	ho_5_sf_dep_s2024_test	26000	bash reveal_esd/heldout/ho_dep.sh {G} s2024 "f_size sc050 sc200 agep20 agem20" test	
+291	1	ho_6_br_dep_s42	26000	bash reveal_esd/heldout/ho_dep.sh {G} s42 "none nometa swap sc050 sc200" breast	
+292	1	ho_6_br_dep_s1337	26000	bash reveal_esd/heldout/ho_dep.sh {G} s1337 "none nometa swap sc050 sc200" breast	
+293	1	ho_6_br_dep_s2024	26000	bash reveal_esd/heldout/ho_dep.sh {G} s2024 "none nometa swap sc050 sc200" breast	
+294	0	ho_1_gen_s42_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "none nometa swap" test	
+295	0	ho_1_gen_s1337_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s1337 {G} "none nometa swap" test	
+296	0	ho_1_gen_s2024_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "none nometa swap" test	
+297	0	ho_2_lce_s42_test	26000	bash reveal_esd/heldout/ho_lce.sh s42 {G} test	
+298	0	ho_2_lce_s1337_test	26000	bash reveal_esd/heldout/ho_lce.sh s1337 {G} test	
+299	0	ho_2_lce_s2024_test	26000	bash reveal_esd/heldout/ho_lce.sh s2024 {G} test	
+300	0	ho_3_sa_s42_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256ev3sa s42 {G} "none nometa swap" test	
+301	0	ho_3_sa_s1337_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256ev3sa s1337 {G} "none nometa swap" test	
+302	0	ho_3_sa_s2024_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256ev3sa s2024 {G} "none nometa swap" test	
+303	1	ho_4_img_gen_s42_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "metaonly imgswap" test	
+304	1	ho_4_img_gen_s1337_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s1337 {G} "metaonly imgswap" test	
+305	1	ho_4_img_gen_s2024_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "metaonly imgswap" test	
+306	1	ho_4_img_sa_s42_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256ev3sa s42 {G} "metaonly imgswap" test	
+307	1	ho_4_img_sa_s1337_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256ev3sa s1337 {G} "metaonly imgswap" test	
+308	1	ho_4_img_sa_s2024_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256ev3sa s2024 {G} "metaonly imgswap" test	
+309	1	ho_5_sf_gen_s42_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "f_size sc050 sc200 agep20 agem20" test	
+310	1	ho_5_sf_gen_s1337_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s1337 {G} "f_size sc050 sc200 agep20 agem20" test	
+311	1	ho_5_sf_gen_s2024_test	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "f_size sc050 sc200 agep20 agem20" test	
+312	0	ho_00b_breast	20000	bash reveal_esd/heldout/ho_breast.sh {G}	not released: ho_breast.sh is an orchestration script of the held-out read (registered; README Section 9)
+313	1	ho_6_br_gen_s42	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "none nometa swap sc050 sc200" breast	
+314	1	ho_6_br_gen_s1337	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s1337 {G} "none nometa swap sc050 sc200" breast	
+315	1	ho_6_br_gen_s2024	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "none nometa swap sc050 sc200" breast	
+316	1	ho_6_br_lce_s42	26000	bash reveal_esd/heldout/ho_lce.sh s42 {G} breast	
+317	1	ho_6_br_lce_s1337	26000	bash reveal_esd/heldout/ho_lce.sh s1337 {G} breast	
+318	1	ho_6_br_lce_s2024	26000	bash reveal_esd/heldout/ho_lce.sh s2024 {G} breast	
+319	0	ho_5_sf_gen_s42_f_size_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "f_size" test	
+320	0	ho_5_sf_gen_s42_sc050_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "sc050" test	
+321	0	ho_5_sf_gen_s42_sc200_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "sc200" test	
+322	0	ho_5_sf_gen_s42_agep20_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "agep20" test	
+323	0	ho_5_sf_gen_s42_agem20_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "agem20" test	
+324	0	ho_5_sf_gen_s2024_f_size_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "f_size" test	
+325	0	ho_5_sf_gen_s2024_sc050_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "sc050" test	
+326	0	ho_5_sf_gen_s2024_sc200_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "sc200" test	
+327	0	ho_5_sf_gen_s2024_agep20_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "agep20" test	
+328	0	ho_5_sf_gen_s2024_agem20_c	36000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "agem20" test	
+329	1	zs_smoke	22000	bash setup/zs_smoke.sh {G}	
+330	1	zs_smoke2	22000	bash setup/zs_smoke.sh {G} "hmflash_27b huatuo_7b"	
+331	1	zs_smoke3	22000	bash setup/zs_smoke.sh {G}	
+332	3	xf3_xf38_s42	32000	bash setup/xf3_job.sh xf38 s42 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/Qwen__Qwen3.8-27B	
+333	3	xf3_q35_s42	24000	bash setup/xf3_job.sh q35 s42 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/Qwen__Qwen3.5-9B	
+334	4	xf3_hmf_s42	32000	bash setup/xf3_job.sh hmf s42 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/ZJU-AI4H__Hulu-Med-Flash-Preview-27B	
+335	3	xf3_xf38_s1337	32000	bash setup/xf3_job.sh xf38 s1337 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/Qwen__Qwen3.8-27B	
+336	3	xf3_q35_s1337	24000	bash setup/xf3_job.sh q35 s1337 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/Qwen__Qwen3.5-9B	
+337	4	xf3_hmf_s1337	32000	bash setup/xf3_job.sh hmf s1337 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/ZJU-AI4H__Hulu-Med-Flash-Preview-27B	
+338	3	xf3_xf38_s2024	32000	bash setup/xf3_job.sh xf38 s2024 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/Qwen__Qwen3.8-27B	
+339	3	xf3_q35_s2024	24000	bash setup/xf3_job.sh q35 s2024 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/Qwen__Qwen3.5-9B	
+340	4	xf3_hmf_s2024	32000	bash setup/xf3_job.sh hmf s2024 {G} $SURB_ROOT/mm_uncbirads/checkpoints/backbones/ZJU-AI4H__Hulu-Med-Flash-Preview-27B	
+341	1	zs_smoke4	26000	bash setup/zs_smoke.sh {G}	
+342	3	zs_hmflash_27b	26000	bash setup/zs_job.sh hmflash_27b test "none nometa swap" {G} && bash setup/zs_job.sh hmflash_27b breast "none nometa swap" {G} && bash setup/zs_job.sh hmflash_27b val "none nometa swap" {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:hmflash_27b >> $SURB_ROOT/reveal_esd/logs/zs_score_hmflash_27b.log 2>&1; done	
+343	7	zs_hmflash_27b_blank	26000	bash setup/zs_job.sh hmflash_27b test metaonly {G} && bash setup/zs_job.sh hmflash_27b breast metaonly {G} && bash setup/zs_job.sh hmflash_27b val metaonly {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:hmflash_27b >> $SURB_ROOT/reveal_esd/logs/zs_score_hmflash_27b.log 2>&1; done	
+344	3	zs_huatuo_7b	20000	bash setup/zs_job.sh huatuo_7b test "none nometa swap" {G} && bash setup/zs_job.sh huatuo_7b breast "none nometa swap" {G} && bash setup/zs_job.sh huatuo_7b val "none nometa swap" {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:huatuo_7b >> $SURB_ROOT/reveal_esd/logs/zs_score_huatuo_7b.log 2>&1; done	
+345	7	zs_huatuo_7b_blank	20000	bash setup/zs_job.sh huatuo_7b test metaonly {G} && bash setup/zs_job.sh huatuo_7b breast metaonly {G} && bash setup/zs_job.sh huatuo_7b val metaonly {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:huatuo_7b >> $SURB_ROOT/reveal_esd/logs/zs_score_huatuo_7b.log 2>&1; done	
+346	3	zs_internvl35_8b	20000	bash setup/zs_job.sh internvl35_8b test "none nometa swap" {G} && bash setup/zs_job.sh internvl35_8b breast "none nometa swap" {G} && bash setup/zs_job.sh internvl35_8b val "none nometa swap" {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:internvl35_8b >> $SURB_ROOT/reveal_esd/logs/zs_score_internvl35_8b.log 2>&1; done	
+347	7	zs_internvl35_8b_blank	20000	bash setup/zs_job.sh internvl35_8b test metaonly {G} && bash setup/zs_job.sh internvl35_8b breast metaonly {G} && bash setup/zs_job.sh internvl35_8b val metaonly {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:internvl35_8b >> $SURB_ROOT/reveal_esd/logs/zs_score_internvl35_8b.log 2>&1; done	
+348	3	zs_lingshu_i8b	20000	bash setup/zs_job.sh lingshu_i8b test "none nometa swap" {G} && bash setup/zs_job.sh lingshu_i8b breast "none nometa swap" {G} && bash setup/zs_job.sh lingshu_i8b val "none nometa swap" {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:lingshu_i8b >> $SURB_ROOT/reveal_esd/logs/zs_score_lingshu_i8b.log 2>&1; done	
+349	7	zs_lingshu_i8b_blank	20000	bash setup/zs_job.sh lingshu_i8b test metaonly {G} && bash setup/zs_job.sh lingshu_i8b breast metaonly {G} && bash setup/zs_job.sh lingshu_i8b val metaonly {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:lingshu_i8b >> $SURB_ROOT/reveal_esd/logs/zs_score_lingshu_i8b.log 2>&1; done	
+350	3	zs_qwen35_9b	20000	bash setup/zs_job.sh qwen35_9b test "none nometa swap" {G} && bash setup/zs_job.sh qwen35_9b breast "none nometa swap" {G} && bash setup/zs_job.sh qwen35_9b val "none nometa swap" {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:qwen35_9b >> $SURB_ROOT/reveal_esd/logs/zs_score_qwen35_9b.log 2>&1; done	
+351	7	zs_qwen35_9b_blank	20000	bash setup/zs_job.sh qwen35_9b test metaonly {G} && bash setup/zs_job.sh qwen35_9b breast metaonly {G} && bash setup/zs_job.sh qwen35_9b val metaonly {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:qwen35_9b >> $SURB_ROOT/reveal_esd/logs/zs_score_qwen35_9b.log 2>&1; done	
+352	3	zs_qwen38_27b	26000	bash setup/zs_job.sh qwen38_27b test "none nometa swap" {G} && bash setup/zs_job.sh qwen38_27b breast "none nometa swap" {G} && bash setup/zs_job.sh qwen38_27b val "none nometa swap" {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:qwen38_27b >> $SURB_ROOT/reveal_esd/logs/zs_score_qwen38_27b.log 2>&1; done	
+353	7	zs_qwen38_27b_blank	26000	bash setup/zs_job.sh qwen38_27b test metaonly {G} && bash setup/zs_job.sh qwen38_27b breast metaonly {G} && bash setup/zs_job.sh qwen38_27b val metaonly {G} && for s in val test primary breast; do cd $SURB_ROOT/mm_uncbirads && $(command -v flock > /dev/null && echo flock -w 7200 $SURB_ROOT/reveal_esd/logs/zs_score.lock) env -u HF_TOKEN CUDA_VISIBLE_DEVICES= PYTHONPATH=$SURB_ROOT/pydeps:$SURB_ROOT/reveal_esd/code OMP_NUM_THREADS=8 $SURB_ROOT/envs/reveal/bin/python $SURB_ROOT/reveal_esd/code/zs_score.py $s zs:qwen38_27b >> $SURB_ROOT/reveal_esd/logs/zs_score_qwen38_27b.log 2>&1; done	
+354	2	enc_internvit	30000	bash setup/enc_cmp_job.sh internvit hf_vit:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/OpenGVLab__InternVL3_5-8B-HF {G}	
+355	2	enc_lingshu	30000	bash setup/enc_cmp_job.sh lingshu hf_vit:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/lingshu-medical-mllm__Lingshu-I-8B {G}	
+356	2	enc_usfmae	30000	bash setup/enc_cmp_job.sh usfmae vitck:mae:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/usf_mae/USF-MAE_full_pretrain_43dataset_100epochs.pt {G}	
+357	2	enc_usfm	30000	bash setup/enc_cmp_job.sh usfm vitck:beit:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/usfm/USFM_latest.pth {G}	
+358	2	enc_internvit_v2	30000	bash setup/enc_cmp_job.sh internvit hf_vit:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/OpenGVLab__InternVL3_5-8B-HF {G}	
+359	2	enc_lingshu_v2	30000	bash setup/enc_cmp_job.sh lingshu hf_vit:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/lingshu-medical-mllm__Lingshu-I-8B {G}	
+360	2	enc_usfm_v2	30000	bash setup/enc_cmp_job.sh usfm vitck:beit:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/usfm/USFM_latest.pth {G}	
+361	2	dline_s42_1027	30000	bash setup/dline_job.sh {G} s42	
+362	2	dline_s1337_1027	30000	bash setup/dline_job.sh {G} s1337	
+363	2	dline_s2024_1027	30000	bash setup/dline_job.sh {G} s2024	
+364	1	sc_prep	26000	bash reveal_esd/sitecal/sc_prep_job.sh {G}	not released: sc_prep_job.sh is an orchestration script of the site recalibration (registered; README Section 9)
+365	1	sc_br_gen_s42	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s42 {G} "none swap" breast_dev	
+366	1	sc_br_gen_s1337	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s1337 {G} "none swap" breast_dev	
+367	1	sc_br_gen_s2024	26000	bash reveal_esd/heldout/ho_eyes.sh d256evcf3 s2024 {G} "none swap" breast_dev	
+368	1	sc_br_lce_s42	26000	bash reveal_esd/heldout/ho_lce.sh s42 {G} breast_dev	
+369	1	sc_br_lce_s1337	26000	bash reveal_esd/heldout/ho_lce.sh s1337 {G} breast_dev	
+370	1	sc_br_lce_s2024	26000	bash reveal_esd/heldout/ho_lce.sh s2024 {G} breast_dev	
+371	3	enc_sl2b	30000	bash setup/enc_cmp_job.sh sl2b siglip:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/google__siglip2-base-patch16-384 {G}	
+372	3	enc_sl2so	32000	bash setup/enc_cmp_job.sh sl2so siglip:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/google__siglip2-so400m-patch16-384 {G}	
+373	3	enc_sl2g	28000	bash setup/enc_cmp_job.sh sl2g siglip:$SURB_ROOT/mm_uncbirads/checkpoints/backbones/google__siglip2-giant-opt-patch16-384 {G}	
+374	1	cause_sp14perm_s42	22000	bash setup/cause_job.sh sp14perm s42 {G}	
+375	1	cause_d256perm_s42	30000	bash setup/cause_job.sh d256perm s42 {G}	
+376	1	eyes_d256evcf3bal_s42	22000	bash setup/eyes_job.sh d256evcf3bal s42 {G}	
+377	2	cause_sp14_s42	26000	bash setup/cause_job.sh sp14 s42 {G}	
+378	2	cause_d256_s42	26000	bash setup/cause_job.sh d256 s42 {G}	
+379	1	eyes_d256evcf3dir_s42	22000	bash setup/eyes_job.sh d256evcf3dir s42 {G}	
+380	2	eyes_d256evcf3blank_s42	22000	bash setup/eyes_job.sh d256evcf3blank s42 {G}	
+381	2	cause_d256perm_s1337	22000	bash setup/cause_job.sh d256perm s1337 {G}	
+382	2	cause_d256perm_s2024	22000	bash setup/cause_job.sh d256perm s2024 {G}	
+383	2	cause_d256_s1337	22000	bash setup/cause_job.sh d256 s1337 {G}	
+384	2	cause_d256_s2024	22000	bash setup/cause_job.sh d256 s2024 {G}	
+385	3	cause_sp14perm_s1337	22000	bash setup/cause_job.sh sp14perm s1337 {G}	
+386	3	cause_sp14_s1337	22000	bash setup/cause_job.sh sp14 s1337 {G}	
+387	3	cause_sp14perm_s2024	22000	bash setup/cause_job.sh sp14perm s2024 {G}	
+388	3	cause_sp14_s2024	22000	bash setup/cause_job.sh sp14 s2024 {G}	
+390	2	eyes_d256evcf3l1_s42	22000	bash setup/eyes_job.sh d256evcf3l1 s42 {G}	
+391	2	eyes_d256evcf3l4_s42	24000	bash setup/eyes_job.sh d256evcf3l4 s42 {G}	
+392	2	eyes_d256evcf3cor_s42	22000	bash setup/eyes_job.sh d256evcf3cor s42 {G}	
+396	1	auto_d256perm_s42	22000	bash setup/auto_job.sh d256perm s42 {G}	
+397	1	imgA_s42_1028	30000	bash setup/imgA_job.sh {G} s42	
+398	1	imgA_s1337_1028	30000	bash setup/imgA_job.sh {G} s1337	
+399	1	imgA_s2024_1028	30000	bash setup/imgA_job.sh {G} s2024	
+400	1	auto_d256_s42	22000	bash setup/auto_job.sh d256 s42 {G}	
+401	2	auto_sp14_s42	22000	bash setup/auto_job.sh sp14 s42 {G}	
+402	2	auto_sp14perm_s42	22000	bash setup/auto_job.sh sp14perm s42 {G}	
+403	1	auto_d256_s1337	22000	bash setup/auto_job.sh d256 s1337 {G}	
+404	1	auto_d256_s2024	22000	bash setup/auto_job.sh d256 s2024 {G}	
+405	1	auto_d256perm_s1337	22000	bash setup/auto_job.sh d256perm s1337 {G}	
+406	1	auto_d256perm_s2024	22000	bash setup/auto_job.sh d256perm s2024 {G}	
+407	2	auto_sp14_s1337	22000	bash setup/auto_job.sh sp14 s1337 {G}	
+408	2	auto_sp14_s2024	22000	bash setup/auto_job.sh sp14 s2024 {G}	
+409	2	auto_sp14perm_s1337	22000	bash setup/auto_job.sh sp14perm s1337 {G}	
+410	2	auto_sp14perm_s2024	22000	bash setup/auto_job.sh sp14perm s2024 {G}	
+411	3	eyes_d256evcf3l4_s1337	24000	bash setup/eyes_job.sh d256evcf3l4 s1337 {G}	
+412	4	eyes_d256evcf3l4_s2024	24000	bash setup/eyes_job.sh d256evcf3l4 s2024 {G}	
+413	3	eyes_d256evcf3l1_s1337	22000	bash setup/eyes_job.sh d256evcf3l1 s1337 {G}	
+414	4	eyes_d256evcf3l1_s2024	22000	bash setup/eyes_job.sh d256evcf3l1 s2024 {G}	
+415	1	r3_d256evcf3_s42	22000	bash setup/rung3_job.sh d256evcf3 s42 {G}	
+416	1	r3_d256ev3_s42	22000	bash setup/rung3_job.sh d256ev3 s42 {G}	
+417	2	r3_d256evcf3_s1337	22000	bash setup/rung3_job.sh d256evcf3 s1337 {G}	
+418	2	r3_d256evcf3_s2024	22000	bash setup/rung3_job.sh d256evcf3 s2024 {G}	
+419	3	r3_d256ev3_s1337	22000	bash setup/rung3_job.sh d256ev3 s1337 {G}	
+420	3	r3_d256ev3_s2024	22000	bash setup/rung3_job.sh d256ev3 s2024 {G}	
+421	3	eyes_d256evcf3blank_s1337	24000	bash setup/eyes_job.sh d256evcf3blank s1337 {G}	
+422	3	eyes_d256evcf3cor_s1337	24000	bash setup/eyes_job.sh d256evcf3cor s1337 {G}	
+423	2	eyes_d256evcf3bn_s42	24000	bash setup/eyes_job.sh d256evcf3bn s42 {G}	
+424	0	gen_train_v1	40000	bash setup/gen_job.sh train_v1 {G} $SURB_ROOT/reveal_esd/code/gen_train.py --tag v1 --steps 8000 --bs 8 --save 4000	
+425	0	gen_train_v2	40000	bash setup/gen_job.sh train_v2 {G} $SURB_ROOT/reveal_esd/code/gen_train.py --tag v2 --steps 6000 --bs 8 --save 3000 --init $SURB_ROOT/reveal_esd/out/gen/ckpt_v1/step8000.pt --balance 3 --p_drop 0.15 --p_uncond 0.15	
+426	0	gen_train_v3	40000	bash setup/gen_job.sh train_v3 {G} $SURB_ROOT/reveal_esd/code/gen_train.py --tag v3 --steps 6000 --bs 8 --save 2000 --init $SURB_ROOT/reveal_esd/out/gen/ckpt_v2/step3000.pt --balance 3 --p_drop 0.15 --p_uncond 0.15 --spatial 1 --lr_in 1e-4	
+427	3	eyes_d256evcf3bn_s1337	24000	bash setup/eyes_job.sh d256evcf3bn s1337 {G}	
+428	3	eyes_d256evcf3bnv_s42	24000	bash setup/eyes_job.sh d256evcf3bnv s42 {G}	
+429	3	eyes_d256evcf3bn_s2024	24000	bash setup/eyes_job.sh d256evcf3bn s2024 {G}	
+430	3	eyes_d256evcf3bnv_s1337	24000	bash setup/eyes_job.sh d256evcf3bnv s1337 {G}	
+431	3	eyes_d256evcf3blank_s2024	24000	bash setup/eyes_job.sh d256evcf3blank s2024 {G}	
+432	3	eyes_d256evcf3cor_s2024	24000	bash setup/eyes_job.sh d256evcf3cor s2024 {G}	
+433	3	eyes_d256evcf3bnv_s2024	24000	bash setup/eyes_job.sh d256evcf3bnv s2024 {G}	
+440	0	eyes_d256evcf3ga_smcfull_proj_42_1101	26000	bash setup/eyes_job.sh d256evcf3ga_smcfull_proj s42 {G}	
+441	0	eyes_d256evcf3ga_smcfull_proj_1337_1101	26000	bash setup/eyes_job.sh d256evcf3ga_smcfull_proj s1337 {G}	
+442	0	eyes_d256evcf3ga_smcfull_proj_2024_1101	26000	bash setup/eyes_job.sh d256evcf3ga_smcfull_proj s2024 {G}	
+443	0	eyes_d256evcf3ga_smcfull_proj_7_1102	26000	EYES_INIT_SEED=s42 bash setup/eyes_job.sh d256evcf3ga_smcfull_proj s7 {G}	
+444	0	eyes_d256evcf3_7_1102	26000	EYES_INIT_SEED=s42 bash setup/eyes_job.sh d256evcf3 s7 {G}	
+445	0	eyes_d256evcf3w2_7_1102	26000	EYES_INIT_SEED=s42 bash setup/eyes_job.sh d256evcf3w2 s7 {G}	
+446	1	eyes_d256evcf3ga_smcfull_proj_99_1102	26000	EYES_INIT_SEED=s1337 bash setup/eyes_job.sh d256evcf3ga_smcfull_proj s99 {G}	
+447	1	eyes_d256evcf3_99_1102	26000	EYES_INIT_SEED=s1337 bash setup/eyes_job.sh d256evcf3 s99 {G}	
+448	1	eyes_d256evcf3w2_99_1102	26000	EYES_INIT_SEED=s1337 bash setup/eyes_job.sh d256evcf3w2 s99 {G}	
+449	2	eyes_d256evcf3ga_smcfull_proj_314_1102	26000	EYES_INIT_SEED=s2024 bash setup/eyes_job.sh d256evcf3ga_smcfull_proj s314 {G}	
+450	2	eyes_d256evcf3_314_1102	26000	EYES_INIT_SEED=s2024 bash setup/eyes_job.sh d256evcf3 s314 {G}	
+451	2	eyes_d256evcf3w2_314_1102	26000	EYES_INIT_SEED=s2024 bash setup/eyes_job.sh d256evcf3w2 s314 {G}	
+452	0	eyes_d256evcf3bal_1337_1103	26000	bash setup/eyes_job.sh d256evcf3bal s1337 {G}	
+453	0	eyes_d256evcf3dir_1337_1103	26000	bash setup/eyes_job.sh d256evcf3dir s1337 {G}	
+454	0	eyes_d256evcf3bal_2024_1103	26000	bash setup/eyes_job.sh d256evcf3bal s2024 {G}	
+455	0	eyes_d256evcf3dir_2024_1103	26000	bash setup/eyes_job.sh d256evcf3dir s2024 {G}	
+456	5	eyes_d256evcf3dir_7_1103	26000	EYES_INIT_SEED=s42 bash setup/eyes_job.sh d256evcf3dir s7 {G}	
+457	5	eyes_d256evcf3bal_7_1103	26000	EYES_INIT_SEED=s42 bash setup/eyes_job.sh d256evcf3bal s7 {G}	
+458	5	eyes_d256evcf3dir_99_1103	26000	EYES_INIT_SEED=s1337 bash setup/eyes_job.sh d256evcf3dir s99 {G}	
+459	5	eyes_d256evcf3bal_99_1103	26000	EYES_INIT_SEED=s1337 bash setup/eyes_job.sh d256evcf3bal s99 {G}	
+460	0	eyes_d256evcf3gat_smcfull_proj_42_1103	26000	bash setup/genvar_job.sh d256evcf3gat_smcfull_proj s42 {G}	
+461	0	eyes_d256evcf3gat_smcfull_proj_1337_1103	26000	bash setup/genvar_job.sh d256evcf3gat_smcfull_proj s1337 {G}	
+462	0	eyes_d256evcf3gat_smcfull_proj_2024_1103	26000	bash setup/genvar_job.sh d256evcf3gat_smcfull_proj s2024 {G}	
+463	1	eyes_d256evcf3gab_smcfull_proj_42_1103	26000	bash setup/genvar_job.sh d256evcf3gab_smcfull_proj s42 {G}	
+464	1	eyes_d256evcf3gab_smcfull_proj_1337_1103	26000	bash setup/genvar_job.sh d256evcf3gab_smcfull_proj s1337 {G}	
+465	1	eyes_d256evcf3gab_smcfull_proj_2024_1103	26000	bash setup/genvar_job.sh d256evcf3gab_smcfull_proj s2024 {G}	
+466	2	eyes_d256evcf3bal_1337_1104	26000	bash setup/eyes_job.sh d256evcf3bal s1337 {G}	
+467	2	eyes_d256evcf3bal_2024_1104	26000	bash setup/eyes_job.sh d256evcf3bal s2024 {G}	
+468	2	eyes_d256evcf3dir_1337_1104	26000	bash setup/eyes_job.sh d256evcf3dir s1337 {G}	
+469	2	eyes_d256evcf3dir_2024_1104	26000	bash setup/eyes_job.sh d256evcf3dir s2024 {G}	
+470	2	eyes_d256evcf3dir_1337_1104b	26000	bash setup/eyes_job.sh d256evcf3dir s1337 {G}	
+471	0	balgab_smoke_1105	26000	bash setup/balgab_smoke.sh {G}	
+472	0	eyes_d256evcf3balgab_smcfull_proj_42_1105	26000	bash setup/eyes_job.sh d256evcf3balgab_smcfull_proj s42 {G}	
+473	0	eyes_d256evcf3balgab_smcfull_proj_1337_1105	26000	bash setup/eyes_job.sh d256evcf3balgab_smcfull_proj s1337 {G}	
+474	0	eyes_d256evcf3balgab_smcfull_proj_2024_1105	26000	bash setup/eyes_job.sh d256evcf3balgab_smcfull_proj s2024 {G}	
+475	2	eyes_d256evcf3bal_314_1105	26000	EYES_INIT_SEED=s2024 bash setup/eyes_job.sh d256evcf3bal s314 {G}	
+476	2	eyes_d256evcf3dir_314_1105	26000	EYES_INIT_SEED=s2024 bash setup/eyes_job.sh d256evcf3dir s314 {G}	
+477	1	eyes_d256evcf3dirgab_smcfull_proj_1337_1105	26000	bash setup/eyes_job.sh d256evcf3dirgab_smcfull_proj s1337 {G}	
+478	1	eyes_d256evcf3dirgab_smcfull_proj_2024_1105	26000	bash setup/eyes_job.sh d256evcf3dirgab_smcfull_proj s2024 {G}	
+479	1	eyes_d256evcf3dirgab_smcfull_proj_42_1105	26000	bash setup/eyes_job.sh d256evcf3dirgab_smcfull_proj s42 {G}	
+480	0	su_smoke_1107	26000	bash setup/su_smoke_job.sh d256evcf3su s42 {G}	
+481	0	eyes_d256evcf3su_42_1107	26000	bash setup/eyes_job.sh d256evcf3su s42 {G}	
+482	0	eyes_d256evcf3sushuf_42_1107	26000	bash setup/eyes_job.sh d256evcf3sushuf s42 {G}	
+483	1	eyes_d256evcf3su_1337_1107	26000	bash setup/eyes_job.sh d256evcf3su s1337 {G}	
+484	1	eyes_d256evcf3sushuf_1337_1107	26000	bash setup/eyes_job.sh d256evcf3sushuf s1337 {G}	
+485	2	eyes_d256evcf3su_2024_1107	26000	bash setup/eyes_job.sh d256evcf3su s2024 {G}	
+486	2	eyes_d256evcf3sushuf_2024_1107	26000	bash setup/eyes_job.sh d256evcf3sushuf s2024 {G}	
+487	3	suval_d256evcf3_7_1107	20000	bash setup/suval_job.sh d256evcf3 s7 {G}	
+488	3	suval_d256evcf3_99_1107	20000	bash setup/suval_job.sh d256evcf3 s99 {G}	
+489	3	suval_d256evcf3_314_1107	20000	bash setup/suval_job.sh d256evcf3 s314 {G}	
+490	3	suval_d256evcf3_42_1107	20000	bash setup/suval_job.sh d256evcf3 s42 {G}	
+491	3	suval_d256evcf3_1337_1107	20000	bash setup/suval_job.sh d256evcf3 s1337 {G}	
+492	3	suval_d256evcf3_2024_1107	20000	bash setup/suval_job.sh d256evcf3 s2024 {G}	
+493	3	suval_d256evcf3su_42_1107	20000	bash setup/suval_job.sh d256evcf3su s42 {G}	
+494	3	suval_d256evcf3su_1337_1107	20000	bash setup/suval_job.sh d256evcf3su s1337 {G}	
+495	3	suval_d256evcf3su_2024_1107	20000	bash setup/suval_job.sh d256evcf3su s2024 {G}	
+496	3	suval_d256evcf3sushuf_42_1107	20000	bash setup/suval_job.sh d256evcf3sushuf s42 {G}	
+497	3	suval_d256evcf3sushuf_1337_1107	20000	bash setup/suval_job.sh d256evcf3sushuf s1337 {G}	
+498	3	suval_d256evcf3sushuf_2024_1107	20000	bash setup/suval_job.sh d256evcf3sushuf s2024 {G}	
+499	0	tfsmoke_01a726	20000	bash setup/tfsmoke_01a726719356_job.sh d256evcf3 s42 {G}	
+500	2	tfree_d256evcf3_42_01a726	20000	bash setup/tfree_01a726719356_job.sh d256evcf3 s42 {G}	
+501	2	tfree_d256ev3sa_42_01a726	20000	bash setup/tfree_01a726719356_job.sh d256ev3sa s42 {G}	
+502	2	tfree_d256evcf3r_42_01a726	20000	bash setup/tfree_01a726719356_job.sh d256evcf3r s42 {G}	
+503	2	tfree_d256evcf3_1337_01a726	20000	bash setup/tfree_01a726719356_job.sh d256evcf3 s1337 {G}	
+504	2	tfree_d256ev3sa_1337_01a726	20000	bash setup/tfree_01a726719356_job.sh d256ev3sa s1337 {G}	
+505	2	tfree_d256evcf3r_1337_01a726	20000	bash setup/tfree_01a726719356_job.sh d256evcf3r s1337 {G}	
+506	2	tfree_d256evcf3_2024_01a726	20000	bash setup/tfree_01a726719356_job.sh d256evcf3 s2024 {G}	
+507	2	tfree_d256ev3sa_2024_01a726	20000	bash setup/tfree_01a726719356_job.sh d256ev3sa s2024 {G}	
+508	2	tfree_d256evcf3r_2024_01a726	20000	bash setup/tfree_01a726719356_job.sh d256evcf3r s2024 {G}	
+509	0	tfsmoke_ba45e7	20000	bash setup/tfsmoke_ba45e7254b54_job.sh d256ev3 s42 {G}	
+510	2	tfree_d256ev3_42_ba45e7	20000	bash setup/tfree_ba45e7254b54_job.sh d256ev3 s42 {G}	
+511	2	tfree_d256sa_42_ba45e7	20000	bash setup/tfree_ba45e7254b54_job.sh d256sa s42 {G}	
+512	2	tfree_d256ev3_1337_ba45e7	20000	bash setup/tfree_ba45e7254b54_job.sh d256ev3 s1337 {G}	
+513	2	tfree_d256sa_1337_ba45e7	20000	bash setup/tfree_ba45e7254b54_job.sh d256sa s1337 {G}	
+514	2	tfree_d256ev3_2024_ba45e7	20000	bash setup/tfree_ba45e7254b54_job.sh d256ev3 s2024 {G}	
+515	2	tfree_d256sa_2024_ba45e7	20000	bash setup/tfree_ba45e7254b54_job.sh d256sa s2024 {G}	
