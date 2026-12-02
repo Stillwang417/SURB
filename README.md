@@ -40,7 +40,7 @@
   | `heldout/` | held-out read |
   | `site_recalibration/` | site recalibration |
   | `analysis/` | analyses |
-  | `gcf/` | generated counterfactual negatives; analysed in the paper, not part of the method |
+  | `gcf/` | generated counterfactual negatives; not part of the method and not reported in the final paper |
   | `small_network/` | small-network demonstration |
   | `upstream/` | three files of the predecessor system, each included alone |
   | `launchers/` | job scripts, grouped by component |
@@ -100,7 +100,7 @@
 3. **Licensed reasoning chain** (`chain/`).
    - `esd_lce.py` has three steps. Look writes the findings without the record. Verify calls `lce_pre.pi_of`. In Conclude, only the licensed size and the verdict enter.
    - `esd_lc.py` holds the measured size (`Geo`) and the six-class readout. `Geo` reads lesion boxes only from the ROI index. Whether that index holds boxes for the BrEaST frames cannot be seen from the released code.
-   - `lce_score.py` is the Decide step. It applies an image prior with beta = 0.5, and the decision is taken inside the image-only ordinal conformal set of `eyes_guard.py` at alpha = 0.1.
+   - `lce_score.py` is the Decide step. It applies an image prior with beta = 0.5, and the decision is taken inside the image-only ordinal conformal set of `eyes_guard.py` at delta = 0.1 (`alpha` in the code).
    - The quality-gate statistics are in `evaluation/scoring/rb_extra.py` and `fig_data2.py`.
    - No released script writes the final report and category for a new case. The prior, the conformal set and the decision are applied only inside scorers and analyses (`chain/lce_score.py`, `evaluation/scoring/rb_metrics.py`, `evaluation/scoring/fig_data2.py`, `chain/lce_pre.py`, `analysis/posthoc_verifier_alone/b_e0357fec4439/posthoc_vc.py`), on rows that have a reference category.
 
@@ -150,104 +150,96 @@
   - `a800`: a dictionary key in `evaluation/scoring/motiv_analyze.py` that labels the decode made on the earlier server (the reference for decoding noise). The script prints it; it was kept because it is a functional key.
 - **Comment labels.** Comments also carry working labels, such as innovation 1/2/3, rung 3/4, D0-D2, definition 32 and propositions 34-38 of an internal theory note, and the names of internal pre-registration notes. Dated notes in comments (for example "draft 11-06, approved 11-07") were kept as they ran.
 
-> **To be filled by the authors before publication:** table mapping the working labels to the paper's labels.
->
-> | Working label in the code | Label in the paper |
-> |---|---|
-> | innovation 1 / 2 / 3 | |
-> | rung 3 / rung 4 | |
-> | D0, D1, D2 | |
-> | definition 32 | |
-> | propositions 34-38 | |
+> These working labels are internal; the paper does not use them. Section 5 maps each item of the paper to its files.
 
 ## 5. From the paper to the code
 
 Each entry gives the paper item, the files, the launcher or invocation, and the aggregate file (where there is one).
 
-- **Sec. 3.2.2 and Supp. S6.2, interventions.**
+- **Sec. 3.1 and Supp. S5.2, interventions.**
   - Files: `evaluation/interventions/*`, and `heldout/ho_build.py` (`--split val --check` rebuilds all 13 cells).
   - Launcher: `launchers/evaluation/motiv_nometa.sh`.
   - Not covered by any released builder:
     - the reading-line cells `val_noauto.jsonl` (own frame and record, no reading line), `val_recordonly.jsonl` (blank frame and own record, no reading line) and `val_blanknometa.jsonl` (blank frame and own reading line, no record); the definitions are in `launchers/evaluation/auto_job.sh`, lines 2-4. They feed the reference readouts, the predictivity bootstrap (`evaluation/scoring/auto_boot.py`) and `run_cond4.sh`, `dline_job.sh` and `auto_job.sh`. No builder of these files is in the snapshot;
     - the cell `meas`, one of the two default cells of `launchers/evaluation/motiv_cond.sh` (`meas ownsize`). Its builder `setup/build_meas.py` is in the snapshot but not released. `ownsize` is one of the 13 cells of `heldout/ho_build.py`.
-- **Sec. 3.2.2, Supp. S6.3 and Table 2, reference readouts.**
+- **Sec. 3.1, Supp. S5.3 and Table S11.1, reference readouts.**
   - Files: `evaluation/reference_readouts/*`, `verifier/eyes_probe.py`.
   - Launchers: `run_cond4.sh`, `eyes_probe_job.sh`. `eyes_condprobe5.py` has no launcher.
   - Output: `eyes_cond4.txt` (written by `run_cond4.sh`) and `eyes_cond5.txt` (standard output of `eyes_condprobe5.py`, saved by hand).
-- **Sec. 4.2, Fig. 4 and Supp. S6.4, S6.13, the shortcut in the baseline generator.**
+- **Sec. 4.2, Fig. 2 and Supp. S5.4, S5.13, the shortcut in the baseline generator.**
   - Files: `evaluation/scoring/fig_data2.py`, `common/esd_lib.py`, `common/esd_gpu.py`, `evaluation/figure_data/figx_1111.py`.
   - Launchers: `motiv_more3.sh`, `motiv_nometa.sh`, `motiv_fields.sh`, `motiv_cond.sh`, `imgA_job.sh`, `dline_job.sh`.
   - Output: `fig_data2.json`.
-- **Supp. S6.4, read-outs masked.**
+- **Supp. S5.4, read-outs masked.**
   - Files: `analysis/readout_mask/*`, `launchers/analysis/rmask_job.sh`, `motiv_cond.sh`, `evaluation/scoring/motiv_table.py`.
   - There is no stored output, and the cell files have no builder in this release.
-- **Sec. 4.2 causes, Fig. 5 and Supp. S6.5, S6.7, S6.8.**
+- **Sec. 4.2 causes, Fig. S11.1 and Supp. S5.5, S5.7, S5.8.**
   - Files: `necessity_training/esd_eyes.py` (`EYES_SIZEPERM`), `analysis/label_audit.py`, `evaluation/scoring/auto_boot.py`.
   - Launchers: `cause_job.sh`, `auto_job.sh`, `run_autoboot.sh`, `sp_job.sh`. The 20-year age shift of `d256perm`, `sp14perm` and `sp14` was decoded through a wrapper of `eyes_job.sh` that is not released (Sections 8 and 8.1).
   - Output: `eyes_autoboot_d256.txt`.
   - Pretraining prior: `analysis/pretraining_prior/*`, launched by `ctx_zs_job.sh`.
-- **Supp. S6.10, encoders.**
+- **Supp. S5.10, encoders.**
   - Files: `verifier/eyes_train.py --encoder`, `eyes_extern.py`, `eyes_extern_cmp.py`.
   - Launchers: `enc_cmp_job.sh`, `enc_cmp.sh`, `eyes_glasses_job.sh`. The reference recipe is in `busi_smoke.sh` and `beam_job.sh`.
   - Output: `eyes_enc.txt`, `eyes_glasses.txt`.
-- **Supp. S6.12, Table S6.2 and Figs. S6.1-S6.4, small network.** Files: `small_network/*` (the figure builders are not released).
-- **Sec. 3.4 and Supp. S2.1, S7.1, verifier.**
+- **Supp. S5.12, Table S5.2 and Figs. S5.1-S5.4, small network.** Files: `small_network/*` (the figure builders are not released).
+- **Sec. 3.2 and Supp. S1.1, S6.1, verifier.**
   - Files: `verifier/eyes_train.py`, `eyes_evid2.py`, `eyes_evid.py`, `common/eyes.py`; earlier states in `verifier/pre_enc_20261027/` (Section 9).
   - Launchers: `eyes_glasses_job.sh`, `busi_smoke.sh`, `evid3_chain.sh`.
-- **Supp. S2, lesion-localization network.**
+- **Supp. S1, lesion-localization network.**
   - Files: `upstream/roi_crops.py` and `common/mm_uncbirads/mm_uncbirads/models/mask_decoders.py`.
   - These cover inference only; the training code is not in this release.
-- **Sec. 3.5, Table 1 and Supp. S2.3, S7.2-S7.4, necessity training and negatives.**
+- **Sec. 3.3, Table S9.1 and Supp. S1.3, S6.2-S6.3, necessity training and negatives.**
   - Files: `necessity_training/esd_eyes.py`, `analysis/neg_audit.py`.
   - Launcher: `eyes_job.sh`; its state of 2026-10-22 is `launchers/necessity_training/eyes_job_pre_sa_20261022.sh` (Section 9).
-- **Sec. 3.6 and Supp. S2.4, S7.6, chain.** Files: `chain/*`. Launcher: `lce_job.sh`.
-- **Sec. 4.3, Table 3 and Supp. S8.9, S4 (Tables S4.1-S4.2), held-out read.**
+- **Sec. 3.4 and Supp. S1.4, S6.5, chain.** Files: `chain/*`. Launcher: `lce_job.sh`.
+- **Sec. 4.3, Table 1 and Supp. S7.9, S3 (Tables S3.1-S3.2), held-out read.**
   - Files: `heldout/*`.
   - Launchers: `ho_glasses.sh`, `ho_dep.sh`, `ho_eyes.sh`, `ho_lce.sh`, `ho_score_run.sh`.
   - The BrEaST reference categories were written after unsealing, by `heldout/ho_breast_lab.py` and `ho_breast_score.sh`.
   - Output: `heldout_<set>_*.txt`, `heldout_<set>_fig_data2.json`.
-- **Supp. S4, site recalibration.**
+- **Supp. S3, site recalibration.**
   - Files: `site_recalibration/*`. Launcher: `sc_score.sh`.
   - Output: `sitecal_recal.txt`, `sitecal_breast_dev.json`.
-- **Sec. 4.3, Fig. 6, Table 4 and Supp. S8.10, S5 (Tables S5.1-S5.7), comparison and report quality.**
+- **Sec. 4.4, Fig. 3, Table 2 and Supp. S7.10, S4 (Tables S4.1-S4.7), comparison and report quality.**
   - Files: `baselines/*`, `evaluation/comparison/*`, `evaluation/text_metrics/meteor_1111.py`.
   - Launchers: `zs_smoke.sh`, `zs_gate.sh`, `zs_job.sh`, `xf3_job.sh`, `xf2_job.sh`, `score_depgen.sh`, `score_ft_wait.sh`, `zs_pair.sh`, `run_meteor.sh`.
   - Output: `zs_score_<split>.json`, `zs_pair.txt`.
-- **Table S5.8, chain descriptor F1.** File: `heldout/fig_data2_ho.py`.
-- **Table S8.5 and Sec. 4.3, verifier alone (post hoc).** Files: `analysis/posthoc_verifier_alone/*`, with `expected.json`, the expected values that `posthoc_vc.py` reproduces before it prints a result (Section 9).
-- **Sec. 4.4, Tables 5 and 6, Fig. 7 and Supp. S8.11, Table S3.8.**
+- **Table S4.8, chain descriptor F1.** File: `heldout/fig_data2_ho.py`.
+- **Table S7.4 and Secs. 4.3-4.4, verifier alone (post hoc).** Files: `analysis/posthoc_verifier_alone/*`, with `expected.json`, the expected values that `posthoc_vc.py` reproduces before it prints a result (Section 9).
+- **Sec. 4.5, Tables 3 and S11.5, Fig. S11.3 and Supp. S7.11, Table S2.8.**
   - Files: `evaluation/scoring/rb_ablate.py`, `fig_data2.py`, `eyes_sensspec.py`, `evaluation/text_metrics/abl_text_1107.py`, `meteor_abl_1111.py`.
   - Launchers: `ss_job.sh`, `abl_text_1107.sh`.
   - Output: `eyes_ss2-4.txt`, `abl_text_1107.tsv`.
-  - Table 7 compiles other tables.
-- **Table S8.2, matched specificity.** Files: `analysis/validation_additions_1114/g_01a726719356` and `g_ba45e7254b54`.
-- **Table S8.3, corrupted negatives.** `analysis/validation_additions_1114/b_f9e9d92e694e/add1114_cpu.sh`, with `rb_ablate.py` and `eyes_sensspec.py`.
-- **Sec. 4.5.1 and Supp. S8.12, channels.**
+  - Table S11.6 compiles other tables.
+- **Table S7.2, matched specificity.** Files: `analysis/validation_additions_1114/g_01a726719356` and `g_ba45e7254b54`.
+- **Table S7.3, corrupted negatives.** `analysis/validation_additions_1114/b_f9e9d92e694e/add1114_cpu.sh`, with `rb_ablate.py` and `eyes_sensspec.py`.
+- **Sec. 4.5 and Supp. S7.12, channels.**
   - Files: `evaluation/interventions/mk_r3cells.py`, `mk_imgswapA.py`.
   - Launchers: `rung3_job.sh`, `imgA_job.sh`.
-- **Sec. 4.5.2 and Supp. S3 (Tables S3.1-S3.7), S8.13, S8.15: margin, weight, K, balancing, GCF variants, repeats and permutation tests.**
+- **Supp. S11.5.2 and S2 (Tables S2.1-S2.7), S7.13: margin, weight, K, balancing, repeats and permutation tests.** The GCF variants among these files are not reported in the final paper.
   - Files: `necessity_training/esd_eyes.py`, `evaluation/scoring/eyes_stage4_boot.py`, `eyes_seedperm.py`, `eyes_s4_diag.py`, `gcf/genvar_dry.py`.
   - Launchers: `eyes_job.sh`, `genvar_job.sh` (SM+GCF_sent and SM+GCF_dir), `rep_chain.sh`, `balgab_smoke.sh`, `genadd_chain.sh`, `genvar_smoke.sh`, `gen_stage4_post_*.sh`.
   - Output: `eyes_s4_rep.txt`, `eyes_s4_1105.txt`, `eyes_s4_1105b.txt`, `eyes_s4_genvar.txt`.
-- **Supp. S1 (Table S1.1) and Fig. 3b, construction of the generated negatives.**
+- **Construction of the generated negatives (not reported in the final paper).**
   - Files: `gcf/*`. In `gen_gates.py`, `Measurer` is the network that re-measures the generated frames.
   - Launchers: `launchers/gcf/*`.
-- **Sec. 4.5.2 and Supp. S8.14, Table S8.4, shortcut uncertainty.**
+- **Supp. S11.5.2 and S7.14, shortcut uncertainty.**
   - Files: `analysis/shortcut_uncertainty/*`, and the `su_*` functions in `esd_eyes.py`.
   - Launchers: `su_smoke_job.sh`, `suval_job.sh`, `su_post.sh`.
   - Output: `eyes_su_1107.txt`.
-- **Supp. S8.3, IGCA comparator.** `chain/lce_pre.py` main, `chain/lce_score.py`.
-- **Supp. S8.7, confidence gate.**
+- **Supp. S7.3, IGCA comparator.** `chain/lce_pre.py` main, `chain/lce_score.py`.
+- **Supp. S7.7, confidence gate.**
   - Files: `analysis/confidence_gate/ef_eval.py`, `common/esd_ef.py`.
   - Launchers: `ef_job.sh`, `eval_ef.sh`. In the queue file, the evidence-first runs of the earlier system were started through six launchers that are not released (Section 8.1). One of them wraps `ef_job.sh`. Four run `common/esd_ef.py` directly, three of them followed by `ef_eval.py`. One trains and scores a variant model with scripts that are not released.
-- **Sec. 4.6.1, Fig. 8 and Supp. S8.16, verifier on validation.** Files: `eyes_condprobe4.py`, `eyes_condprobe5.py`, `evaluation/comparison/ref_img.py`, `fig_data2.py`.
-- **Sec. 4.6.2, Table S8.1 and Supp. S8.4, App. A.7, chain on validation.**
+- **Sec. 4.6, Fig. S11.4 and Supp. S7.15, verifier on validation.** Files: `eyes_condprobe4.py`, `eyes_condprobe5.py`, `evaluation/comparison/ref_img.py`, `fig_data2.py`.
+- **Sec. 4.6, Table S7.1 and Supp. S7.4, S10.7, chain on validation.**
   - Files: `chain/lce_score.py`, `evaluation/scoring/rb_metrics.py`, `rb_extra.py`, `fig_data2.py`.
   - Launcher: `lce_job.sh`.
   - The invocation with the prior is recorded in `heldout/ho_score_check.sh`, line 24.
-- **Sec. 4.6.2 and Supp. S2.5, Tables S2.1-S2.2, joint licence.** Files: `analysis/joint_licence/*`.
+- **Supp. S11.6.2 and S1.5, Tables S1.1-S1.2, joint licence.** Files: `analysis/joint_licence/*`.
 - **Items with no script of their own:**
-  - Supp. S6.6, S6.9, S6.11 and Table A.1;
+  - Supp. S5.6, S5.9, S5.11 and Table S10.1;
   - the Clopper-Pearson limits, computed by a helper on the manuscript side;
   - all figure and table builders.
 
@@ -489,7 +481,7 @@ The reported scoring with the prior, `lce_score.py lce s42,s1337,s2024 fuse=0.5`
 - Wrapper: `gen_job.sh NAME GPU SCRIPT ARGS`.
 - Training lines v1, v2 and v3 of the image generator: lines 424-426, `gen_job.sh train_vK {G} $SURB_ROOT/reveal_esd/code/gen_train.py --tag vK ...`; v2 and v3 start from a checkpoint of the version before. `gen_v3_chain.sh` writes line 426. The pilots are `gen_pilot_v1.sh`, `gen_pilot2.sh`, `gen_pilot5.sh` and `gen_wait_v4.sh`.
 - Production: `gen_full_smc.sh smcfull CKPT LAM`, then `gen_full_post_smcfull.sh`.
-  - Per the paper, the run used the v4 checkpoint after 8000 steps and `LAM 7.343,4.89,3.978`.
+  - The run used the v4 checkpoint after 8000 steps and `LAM 7.343,4.89,3.978`, as an earlier version of the supplement stated.
   - The v4 training line and the `gen_full_smc.sh` invocation are not in the queue file. `gen_wait_v4.sh` waits for the flag of a `gen_job.sh` run named `trainv4`.
 
 **Scripts without a launcher in the snapshot.** These were started by hand; the usage is in each docstring.
@@ -521,7 +513,7 @@ The reported scoring with the prior, `lce_score.py lce s42,s1337,s2024 fuse=0.5`
 - Counts. The queue file has 515 lines; 345 are released: 343 that run released launchers and the 2 noted lines. The other 170:
   - 93 lines run released launchers and are not released: `beam_job.sh` 32 (verifier variants), `eyes_job.sh` 32 (31 lines for generator arms of earlier designs, and line 120, see the exception above), `motiv_cond.sh` 16 (cell sets of earlier designs), `eyes_glasses_job.sh` 10 (view and head ablations of the verifier, and folds trained without BUSI), `lce_job.sh` 3 (the chain variant `lces`).
   - 77 lines run 21 launchers that are not released:
-    - 27 lines ran evidence-first models of the earlier system through six launchers (Section 5); 11 of these lines ran through one wrapper of the released `ef_job.sh`. The paper compares a confidence gate on that earlier system (Supp. S8.7); which of these lines produced the reported numbers is not recorded in the queue file;
+    - 27 lines ran evidence-first models of the earlier system through six launchers (Section 5); 11 of these lines ran through one wrapper of the released `ef_job.sh`. The paper compares a confidence gate on that earlier system (Supp. S7.7); which of these lines produced the reported numbers is not recorded in the queue file;
     - 3 lines (393-395) decoded the 20-year age shift, which the paper reports (Section 8, Record interventions and causes);
     - the other 47 lines started earlier designs, pilots and checks that the paper does not report.
 
